@@ -12,8 +12,8 @@ export default function SeoContent() {
           가루(Garu)는 브라우저에서 바로 실행되는 <strong>한국어 형태소 분석기</strong>입니다.
           별도의 서버 없이 WebAssembly(WASM) 기반으로 클라이언트에서 직접{' '}
           <strong>형태소 분석</strong>, <strong>명사 추출</strong>, <strong>토큰화</strong>를
-          수행합니다. 1.34MB의 경량 모델과 191KB(gzip) WASM 엔진만으로 9,000문장 v15k 골드
-          테스트셋 기준 F1 96.18%의 정확도를 달성합니다.
+          수행합니다. 1.43MB의 경량 모델과 201KB(gzip) WASM 엔진만으로 9,000문장 v15k 골드
+          테스트셋 기준 F1 96.17%의 정확도를 달성합니다.
         </p>
       </section>
 
@@ -27,7 +27,7 @@ export default function SeoContent() {
           문장을 의미를 가진 최소 단위인 <strong>형태소</strong>로 분리하고 각 형태소의{' '}
           <strong>품사(POS)</strong>를 태깅하는 과정입니다. 예를 들어 &ldquo;배가 아파서 약을
           먹었다&rdquo;를 분석하면 &lsquo;배/NNG&rsquo;, &lsquo;가/JKS&rsquo;, &lsquo;아프/VA&rsquo;,
-          &lsquo;어서/EC&rsquo;, &lsquo;약/NNG&rsquo;, &lsquo;을/JKO&rsquo;, &lsquo;먹/VV&rsquo;,
+          &lsquo;아서/EC&rsquo;, &lsquo;약/NNG&rsquo;, &lsquo;을/JKO&rsquo;, &lsquo;먹/VV&rsquo;,
           &lsquo;었/EP&rsquo;, &lsquo;다/EF&rsquo;로 분리됩니다.
         </p>
         <p className="mt-2">
@@ -51,7 +51,10 @@ export default function SeoContent() {
           </div>
           <div>
             <dt className="font-medium text-foreground">토큰화 (Tokenization)</dt>
-            <dd>텍스트를 의미 있는 토큰 단위로 분리하여 후속 NLP 파이프라인에 활용할 수 있습니다.</dd>
+            <dd>
+              SM-S928N 같은 모델 번호와 C++·C#·F#을 각각 한 토큰으로 보존합니다. 분해된 현대
+              한글 자모는 음절로 조합해 분석하며, 토큰 위치는 원문 코드포인트 기준입니다.
+            </dd>
           </div>
           <div>
             <dt className="font-medium text-foreground">문장 분리·공백 복원</dt>
@@ -77,9 +80,9 @@ export default function SeoContent() {
             </dd>
           </div>
           <div>
-            <dt className="font-medium text-foreground">초경량 1.34MB 모델 + 191KB 엔진</dt>
+            <dt className="font-medium text-foreground">초경량 1.43MB 모델 + 201KB 엔진</dt>
             <dd>
-              brotli 압축된 1.34MB 코드북 모델과 191KB(gzip) WASM 엔진. 모바일 웹에서도
+              brotli 압축된 1.43MB 코드북 모델과 201KB(gzip) WASM 엔진. 모바일 웹에서도
               부담 없이 로드할 수 있는 한국어 NLP 자원입니다.
             </dd>
           </div>
@@ -92,11 +95,13 @@ export default function SeoContent() {
             </dd>
           </div>
           <div>
-            <dt className="font-medium text-foreground">골드 테스트셋 F1 96.18% 정확도</dt>
+            <dt className="font-medium text-foreground">골드 테스트셋 F1 96.17% 정확도</dt>
             <dd>
-              9,000문장 v15k 골드 테스트셋 기준 F1 96.18%, 2025 구어 고정 평가셋 기준
-              F1 92.32%. 코드북 + Trigram Viterbi + 어절 캐시 + 문맥 후처리 규칙 + 재순위
-              perceptron 조합으로 경량 환경에서 높은 정확도를 유지합니다.
+              기본 설정의 형태소 F1은 v15k 골드 96.17%, 2025 구어 92.33%, 2025 문어
+              홀드아웃 86.43%입니다. 골드와 구어는 연구 과정에서 참조한 고정 평가셋입니다.{' '}
+              <a className="underline underline-offset-4" href="https://github.com/ongjin/garu/blob/v0.14.0/docs/wiki/promise-residuals.md">
+                평가 문장 수와 측정 결과
+              </a>
             </dd>
           </div>
           <div>
@@ -141,8 +146,8 @@ restoreSpacing('나는학교에갔다');
         </pre>
         <p className="mt-2">
           줄바꿈은 항상 문장 경계로 보고, 문장 끝의 ㅋㅋ·이모지·물결표는 앞 문장에 붙입니다.
-          고정 뉴스 9,355문단의 공백 삭제/공백·종결부호 삭제 조건에서 경계 F1
-          96.56%/96.92%, 인스타그램 평가 문단에서 77.89%를 기록했습니다. 부호 없이 이어 쓴
+          0.13.0 문장 분리 평가에서 고정 뉴스 9,355문단의 공백 삭제/공백·종결부호 삭제 조건별
+          경계 F1은 96.56%/96.92%, 인스타그램 평가 문단에서는 77.89%였습니다. 부호 없이 이어 쓴
           대화체는 아직 약합니다. Apple M4 Node의 로드 후 평균은 약 0.020ms였습니다. 이는 평균
           82.5문자인 1,250입력의 표본 측정이며 초기 로딩 비용과 구분됩니다.{' '}
           <a className="underline underline-offset-4" href="https://github.com/ongjin/garu/blob/v0.13.0/docs/wiki/research-history.md">

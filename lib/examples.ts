@@ -37,6 +37,8 @@ export const EXAMPLE_CATEGORIES: ExampleCategory[] = [
     icon: '🔀',
     examples: [
       '나는 하늘을 나는 새를 보았다',
+      '이걸 살게요.',
+      '여기서 가족과 평생 살게요.',
       '배가 아파서 배를 타고 병원에 갔다',
       '밤에 밤을 먹으며 산책했다',
       '눈이 와서 눈이 시렸다',
@@ -71,6 +73,7 @@ export const EXAMPLE_CATEGORIES: ExampleCategory[] = [
     icon: '🔬',
     examples: [
       'AI 기술이 b2b 시장에서 발전했다',
+      'SM-S928N에서 C++과 C#을 쓴다',
       '인공지능 기반 자연어처리 연구',
       '양자컴퓨터가 기존 암호 체계를 위협하고 있다',
       '반도체 산업이 국가 경쟁력의 핵심이 되었다',

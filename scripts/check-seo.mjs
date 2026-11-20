@@ -2,6 +2,9 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const html = readFileSync(new URL('../out/index.html', import.meta.url), 'utf8');
+const { version } = JSON.parse(
+  readFileSync(new URL('../node_modules/garu-ko/package.json', import.meta.url), 'utf8'),
+);
 
 const expectedTitle =
   '한국어 형태소 분석기 가루(Garu) - 브라우저에서 바로 실행되는 WASM 분석기';
@@ -53,7 +56,7 @@ assert.ok(author.sameAs?.includes('https://github.com/ongjin'));
 
 assert.ok(software, 'JSON-LD should include a SoftwareApplication node');
 assert.deepEqual(software['@type'], ['SoftwareApplication', 'WebApplication']);
-assert.equal(software.softwareVersion, '0.13.1');
+assert.equal(software.softwareVersion, version);
 assert.equal(
   software.name,
   '한국어 형태소 분석기 가루(Garu)',
@@ -63,8 +66,19 @@ assert.equal(software.publisher['@id'], 'https://zerry.co.kr/#person');
 assert.equal(software.author['@id'], 'https://zerry.co.kr/#person');
 assert.equal(software.offers.price, 0);
 assert.equal(software.offers.priceCurrency, 'USD');
-assert.equal(software.license, 'https://github.com/ongjin/garu/blob/v0.13.1/js/LICENSE');
-assert.equal(software.releaseNotes, 'https://github.com/ongjin/garu/releases/tag/v0.13.1');
+assert.equal(software.license, `https://github.com/ongjin/garu/blob/v${version}/js/LICENSE`);
+assert.equal(software.releaseNotes, `https://github.com/ongjin/garu/releases/tag/v${version}`);
+for (const name of ['llms.txt', 'llms-full.txt']) {
+  const text = readFileSync(new URL(`../out/${name}`, import.meta.url), 'utf8');
+  assert.ok(text.includes(`본체 garu-ko ${version},`), `${name} should identify the installed core`);
+  assert.ok(text.includes(software.license), `${name} should link to the installed core license`);
+}
+const noticePath = 'garu-ko/models/NOTICE.md';
+assert.deepEqual(
+  readFileSync(new URL(`../out/licenses/${noticePath}`, import.meta.url)),
+  readFileSync(new URL(`../node_modules/${noticePath}`, import.meta.url)),
+  'the exported model notice should match the installed package',
+);
 assert.equal(software.softwareHelp, 'https://github.com/ongjin/garu#readme');
 assert.equal(software.bugReport, 'https://github.com/ongjin/garu/issues');
 assert.deepEqual(software.featureList, [
