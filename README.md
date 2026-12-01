@@ -20,7 +20,7 @@ npm run test:seo
 ## 기능 연결
 
 - `lib/garu/loadGaru.ts`는 형태소 분석기 인스턴스를 공유합니다.
-- 데모는 `garu-ko` 0.15.1 기본 설정으로 약속 어미와 보조사 ‘요’를 분리합니다.
+- 데모는 `garu-ko` 0.15.2 기본 설정으로 약속 어미와 보조사 ‘요’를 분리합니다.
   동음이의어 예문의 ‘이걸 살게요’와 ‘여기서 가족과 평생 살게요’로 구매·거주 문맥의 어간을 비교할 수 있습니다.
   패키지에서 0.13.1의 약속 어미 분석을 쓰려면 `Garu.load({ promiseEndings: 'legacy' })`를 사용합니다.
 - `components/BoundaryTab.tsx`는 `garu-ko/sentences`의 빠른 `splitSentences(text)`와
@@ -37,7 +37,7 @@ npm run test:seo
 
 검증 후 `main`에 푸시하고 Vercel의 Production deployment 상태 및 실제 사이트의
 버전을 확인합니다. 패키지 코드·사전 데이터의 이용 조건은
-[garu-ko LICENSE](https://github.com/ongjin/garu/blob/v0.15.1/js/LICENSE)와
-[데이터 고지](https://github.com/ongjin/garu/blob/v0.15.1/js/models/NOTICE.md)를 따릅니다.
+[garu-ko LICENSE](https://github.com/ongjin/garu/blob/v0.15.2/js/LICENSE)와
+[데이터 고지](https://github.com/ongjin/garu/blob/v0.15.2/js/models/NOTICE.md)를 따릅니다.
 `public/licenses/`에는 설치한 세 패키지의 LICENSE·NOTICE와 Garu 사전 데이터 고지를
 함께 보관하며, 패키지를 갱신할 때 해당 파일도 맞춥니다.
