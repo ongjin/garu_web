@@ -5,9 +5,9 @@
 
 ## 핵심 사실
 
-- 본체 garu-ko 0.15.3, Orama·MiniSearch 통합 패키지 0.10.0
+- 본체 garu-ko 0.15.4, Orama·MiniSearch 통합 패키지 0.10.0
 - 모델 1.51MB(brotli), WASM raw 514KB / gzip 218KB, npm 패키지에 번들(CDN 불필요)
-- 기본 설정의 형태소 F1은 v15k 골드(ep_norm) 96.22%, 2025 구어 92.42%, 2025 문어 홀드아웃 86.43%다. 골드와 구어는 연구 과정에서 참조한 고정 평가셋이다. [평가 기록](https://github.com/ongjin/garu/releases/tag/v0.15.3)
+- 기본 설정의 형태소 F1은 v15k 골드(ep_norm) 96.22%, 2025 구어 92.42%, 2025 문어 홀드아웃 86.43%다. 골드와 구어는 연구 과정에서 참조한 고정 평가셋이다. [평가 기록](https://github.com/ongjin/garu/releases/tag/v0.15.4)
 - 세종 품사 태그셋 42종
 - 기본 분석은 약속 어미와 ‘요’를 분리하고 일부 사다·살다 활용형의 어간을 문맥으로 선택한다. 이전 약속 어미 처리는 `Garu.load({ promiseEndings: 'legacy' })`로 선택할 수 있다.
 - SM-S928N, C++, C#, F#을 각각 한 토큰으로 유지한다. 현대 한글 결합 자모는 조합해 분석하고 토큰 위치는 원문 코드포인트로 반환한다.
@@ -21,9 +21,9 @@
 - [Orama 검색 연동](https://garu.zerry.co.kr/orama): Orama 검색 엔진용 한국어 토크나이저
 - [MiniSearch 검색 연동](https://garu.zerry.co.kr/minisearch): MiniSearch 검색 엔진용 한국어 토크나이저
 
-- [패키지 라이선스](https://github.com/ongjin/garu/blob/v0.15.3/js/LICENSE)
-- [프로젝트 출처 고지](https://github.com/ongjin/garu/blob/v0.15.3/js/NOTICE)
-- [사전 데이터 고지](https://github.com/ongjin/garu/blob/v0.15.3/js/models/NOTICE.md)
+- [패키지 라이선스](https://github.com/ongjin/garu/blob/v0.15.4/js/LICENSE)
+- [프로젝트 출처 고지](https://github.com/ongjin/garu/blob/v0.15.4/js/NOTICE)
+- [사전 데이터 고지](https://github.com/ongjin/garu/blob/v0.15.4/js/models/NOTICE.md)
 
 ## 설치 / 소스
 - [npm: garu-ko](https://www.npmjs.com/package/garu-ko): `npm install garu-ko`
