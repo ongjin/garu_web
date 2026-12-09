@@ -1,6 +1,6 @@
 # 가루 (Garu) — 한국어 형태소 분석기
 
-> 1.51MB 모델과 524KB WASM 엔진만으로 브라우저에서 직접 실행되는 한국어 형태소 분석기.
+> 1.51MB 모델과 533KB WASM 엔진만으로 브라우저에서 직접 실행되는 한국어 형태소 분석기.
 > 필요한 모듈을 로드한 뒤에는 네트워크 없이 형태소 분석·품사 태깅·명사 추출·토큰화를 수행한다.
 > npm 패키지명: garu-ko. 라이브 데모/사이트: https://garu.zerry.co.kr
 
@@ -8,17 +8,17 @@
 
 ## 핵심 사실
 
-- 본체 garu-ko 0.15.5, Orama·MiniSearch 통합 패키지 0.10.0
-- 번들 모델은 1,513,358바이트(brotli q11), WASM은 약 524KB(raw) / 223KB(gzip -9)다.
-- 기본 설정의 형태소 F1은 v15k 골드 9,000문장(ep_norm)에서 96.26%, 2025 구어 16,407문장에서 92.43%, 2025 문어 홀드아웃 13,765문장에서 86.47%다. 골드와 구어는 연구 과정에서 참조한 고정 평가셋이다. [평가 기록](https://github.com/ongjin/garu/releases/tag/v0.15.5)
+- 본체 garu-ko 0.15.6, Orama·MiniSearch 통합 패키지 0.10.0
+- 번들 모델은 1,513,358바이트(brotli q11), WASM은 약 533KB(raw) / 227KB(gzip -9)다.
+- 기본 설정의 형태소 F1은 v15k 골드 9,000문장(ep_norm)에서 96.27%, 2025 구어 16,407문장에서 92.45%, 2025 문어 홀드아웃 13,765문장에서 86.47%다. 골드와 구어는 연구 과정에서 참조한 고정 평가셋이다. [평가 기록](https://github.com/ongjin/garu/releases/tag/v0.15.6)
 - 품사 체계: 국립국어원 세종 품사 태그셋 42종(NNG/NNP/VV/VA/JKS/JKO/EP/EF/EC/SF 등).
 - 코드북·어절 캐시로 후보를 만들고 구어 입력의 탐색 비용을 보정한다. 문장 수준 N-best Trigram Viterbi, 후처리, 재순위 perceptron과 문맥 품사 교정을 거쳐 일부 사다·살다 활용형의 어간을 문맥으로 선택한다. 선택형 문장 분리 API는 별도의 작은 Q4 검증기를 사용한다.
 - 실행 환경: WebAssembly 지원 모던 브라우저, Node.js 18+, Bun, Deno. 모바일 웹 실용적.
 - 엔진 코드는 Apache-2.0이며, 포함된 사전 데이터는 Apache-2.0·CC BY-SA 2.0 KR 등 공급원별 조건을 따른다. 소스: https://github.com/ongjin/garu
 
-- [패키지 라이선스](https://github.com/ongjin/garu/blob/v0.15.5/js/LICENSE)
-- [프로젝트 출처 고지](https://github.com/ongjin/garu/blob/v0.15.5/js/NOTICE)
-- [사전 데이터 고지](https://github.com/ongjin/garu/blob/v0.15.5/js/models/NOTICE.md)
+- [패키지 라이선스](https://github.com/ongjin/garu/blob/v0.15.6/js/LICENSE)
+- [프로젝트 출처 고지](https://github.com/ongjin/garu/blob/v0.15.6/js/NOTICE)
+- [사전 데이터 고지](https://github.com/ongjin/garu/blob/v0.15.6/js/models/NOTICE.md)
 
 ## 설치
 
@@ -88,7 +88,7 @@ restoreSpacing('나는학교에갔다');
 ```typescript
 interface AnalyzeResult { tokens: Token[]; score: number; elapsed: number; }
 interface Token { text: string; pos: POS; start: number; end: number; } // start/end는 원문 코드포인트 기준
-interface ModelInfo { version: string; size: number; accuracy: number; } // 0.15.5 기본 설정의 accuracy는 0.9626
+interface ModelInfo { version: string; size: number; accuracy: number; } // 0.15.6 기본 설정의 accuracy는 0.9627
 ```
 
 ## 자주 묻는 질문 (FAQ)
@@ -97,7 +97,7 @@ interface ModelInfo { version: string; size: number; accuracy: number; } // 0.15
 문장을 의미 최소 단위인 형태소로 분리하고 각 형태소에 품사(POS) 태그를 부여하는 NLP 도구. 한국어는 교착어라 어근에 조사·어미가 붙어 단순 공백 분리로 토큰화할 수 없어, 검색·번역·텍스트 마이닝 등에 형태소 분석이 필수다.
 
 **가루(Garu)는 어떻게 브라우저에서 직접 동작하나요?**
-Rust 형태소 분석 엔진을 WebAssembly(WASM)로 컴파일해 실행한다. 1.51MB brotli 코드북 모델과 223KB(gzip) WASM 엔진을 처음 로드한 뒤에는 모든 분석이 사용자 디바이스에서 일어나 서버 통신이 필요 없다.
+Rust 형태소 분석 엔진을 WebAssembly(WASM)로 컴파일해 실행한다. 1.51MB brotli 코드북 모델과 227KB(gzip) WASM 엔진을 처음 로드한 뒤에는 모든 분석이 사용자 디바이스에서 일어나 서버 통신이 필요 없다.
 
 **어떤 품사 태그 체계를 사용하나요?**
 국립국어원 세종 품사 태그셋(42종)을 그대로 사용한다. 일반명사(NNG)·고유명사(NNP)·동사(VV)·형용사(VA)·조사·어미·기호까지 정밀하게 구분한다.
@@ -106,7 +106,7 @@ Rust 형태소 분석 엔진을 WebAssembly(WASM)로 컴파일해 실행한다. 
 각 기능의 모델·스크립트를 한 번 불러온 뒤에는 네트워크 없이 동작한다. 문장·공백 탭은 처음 열 때 관련 모듈을 불러온다. 서비스 워커와 함께 쓰면 완전 오프라인 PWA, 브라우저 확장, 사내 인트라넷에서도 그대로 활용 가능하다.
 
 **정확도는 어느 정도인가요?**
-0.15.5 기본 설정의 형태소 F1은 v15k 골드에서 96.26%, 2025 구어에서 92.43%, 2025 문어 홀드아웃에서 86.47%다.
+0.15.6 기본 설정의 형태소 F1은 v15k 골드에서 96.27%, 2025 구어에서 92.45%, 2025 문어 홀드아웃에서 86.47%다.
 
 **Node.js 서버나 다른 런타임에서도 사용할 수 있나요?**
 `npm install garu-ko` 한 줄로 브라우저 ESM, Node.js, Bun, Deno에서 동일 API로 동작한다. Next.js App Router 클라이언트 컴포넌트, Vite/SvelteKit, Electron, 서버사이드 분석까지 같은 패키지를 쓴다.
