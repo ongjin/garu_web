@@ -12,8 +12,8 @@ export default function SeoContent() {
           가루(Garu)는 브라우저에서 바로 실행되는 <strong>한국어 형태소 분석기</strong>입니다.
           별도의 서버 없이 WebAssembly(WASM) 기반으로 클라이언트에서 직접{' '}
           <strong>형태소 분석</strong>, <strong>명사 추출</strong>, <strong>토큰화</strong>를
-          수행합니다. 1.51MB의 경량 모델과 227KB(gzip) WASM 엔진만으로 9,000문장 v15k 골드
-          테스트셋 기준 F1 96.27%의 정확도를 달성합니다.
+          수행합니다. 1.51MB의 경량 모델과 232KB(gzip) WASM 엔진만으로 9,000문장 v15k 골드
+          테스트셋 기준 F1 96.30%의 정확도를 달성합니다.
         </p>
       </section>
 
@@ -80,9 +80,9 @@ export default function SeoContent() {
             </dd>
           </div>
           <div>
-            <dt className="font-medium text-foreground">초경량 1.51MB 모델 + 227KB 엔진</dt>
+            <dt className="font-medium text-foreground">초경량 1.51MB 모델 + 232KB 엔진</dt>
             <dd>
-              brotli 압축된 1.51MB 코드북 모델과 227KB(gzip) WASM 엔진. 모바일 웹에서도
+              brotli 압축된 1.51MB 코드북 모델과 232KB(gzip) WASM 엔진. 모바일 웹에서도
               부담 없이 로드할 수 있는 한국어 NLP 자원입니다.
             </dd>
           </div>
@@ -95,11 +95,11 @@ export default function SeoContent() {
             </dd>
           </div>
           <div>
-            <dt className="font-medium text-foreground">골드 테스트셋 F1 96.27% 정확도</dt>
+            <dt className="font-medium text-foreground">골드 테스트셋 F1 96.30% 정확도</dt>
             <dd>
-              기본 설정의 형태소 F1은 v15k 골드 96.27%, 2025 구어 92.45%, 2025 문어
-              홀드아웃 86.47%입니다. 골드와 구어는 연구 과정에서 참조한 고정 평가셋입니다.{' '}
-              <a className="underline underline-offset-4" href="https://github.com/ongjin/garu/releases/tag/v0.15.7">
+              기본 설정의 형태소 F1은 v15k 골드 96.30%, 2025 구어 92.51%, 2025 문어
+              홀드아웃 86.51%입니다. 골드와 구어는 연구 과정에서 참조한 고정 평가셋입니다.{' '}
+              <a className="underline underline-offset-4" href="https://github.com/ongjin/garu/releases/tag/v0.15.8">
                 평가 문장 수와 측정 결과
               </a>
             </dd>
