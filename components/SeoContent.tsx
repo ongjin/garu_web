@@ -99,7 +99,7 @@ export default function SeoContent() {
             <dd>
               기본 설정의 형태소 F1은 v15k 골드 96.27%, 2025 구어 92.45%, 2025 문어
               홀드아웃 86.47%입니다. 골드와 구어는 연구 과정에서 참조한 고정 평가셋입니다.{' '}
-              <a className="underline underline-offset-4" href="https://github.com/ongjin/garu/releases/tag/v0.15.6">
+              <a className="underline underline-offset-4" href="https://github.com/ongjin/garu/releases/tag/v0.15.7">
                 평가 문장 수와 측정 결과
               </a>
             </dd>
